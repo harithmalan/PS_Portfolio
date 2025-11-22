@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Proposal Creating</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Project Proposal Creating</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                A formal document called a project proposal is used to persuade stakeholders to approve a project. It describes an issue, the suggested fix, and the project's implementation strategy.
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Begin the Proposal
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Definition Section -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-pen-nib text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">What is a Project?</h2>
+            <p class="font-serif text-xl md:text-2xl text-classic-charcoal italic leading-relaxed mb-8">
+                "A project is a task or scheme that requires a large amount of time, effort and planning to complete. To do a project one has to first prepare a project proposal."
+            </p>
+            
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender mt-8 max-w-2xl mx-auto">
+                <h3 class="font-bold text-classic-gold uppercase tracking-widest text-sm mb-2">Purpose</h3>
+                <p class="text-classic-charcoal/80">Ranging from construction to solving problems. Attempts to get the reader to accept the writer’s ideas.</p>
+            </div>
+        </section>
+
+        <!-- Writing Structure Section -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Writing a Proposal</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Introduction Column -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-l-4 border-classic-gold">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-classic-gold/10 flex items-center justify-center text-classic-gold">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-classic-green">Introduction</h3>
+                    </div>
+                    
+                    <p class="text-sm text-gray-500 mb-6 italic">The foundation of your argument:</p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Purpose</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Credibility</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Definition of problem</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Background of problem</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Significance of problem</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Solution</span>
+                        </li>
+                         <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-classic-cream transition-colors">
+                            <i class="fa-solid fa-check text-classic-gold text-sm"></i>
+                            <span class="text-classic-charcoal font-medium">Preview of parts or sections of proposal</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Discussion Column -->
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-l-4 border-classic-green">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-classic-green/10 flex items-center justify-center text-classic-green">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl text-classic-green">Discussion</h3>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-6 italic">Deep dive into the core triad of the project:</p>
+                        
+                        <div class="space-y-4">
+                             <div class="flex items-start gap-4">
+                                <div class="text-classic-gold font-bold text-xl">01.</div>
+                                <div>
+                                    <h4 class="font-bold text-classic-green">Problem</h4>
+                                </div>
+                             </div>
+                             <div class="w-full h-px bg-gray-100"></div>
+                             <div class="flex items-start gap-4">
+                                <div class="text-classic-gold font-bold text-xl">02.</div>
+                                <div>
+                                    <h4 class="font-bold text-classic-green">Solution</h4>
+                                </div>
+                             </div>
+                             <div class="w-full h-px bg-gray-100"></div>
+                             <div class="flex items-start gap-4">
+                                <div class="text-classic-gold font-bold text-xl">03.</div>
+                                <div>
+                                    <h4 class="font-bold text-classic-green">Context</h4>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+
+
+        <!-- Image Section -->
+        <section class="reveal max-w-4xl mx-auto">
+             <div class="bg-white p-4 rounded-xl shadow-lg gold-frame">
+                <!-- UPDATED SRC: Replaced broken local path with a working web image -->
+                <img 
+                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" 
+                    alt="Project Planning Strategy" 
+                    class="w-full h-96 object-cover rounded-lg"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML+='<div class=\'p-12 text-center text-gray-400 italic\'>Image Not Found</div>'"
+                />
+            </div>
+        </section>
+
+        <!-- Sample Project Proposal Section -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Sample Project Proposal</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-classic-lavender">
+                <!-- Header -->
+                <div class="bg-classic-green p-6 md:p-8 text-white">
+                    <span class="text-classic-gold uppercase tracking-widest text-xs font-bold">Example Context</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mt-2">Title: Reducing Plastic Pollution in Colombo</h3>
+                </div>
+
+                <div class="p-6 md:p-8 grid md:grid-cols-2 gap-12">
+                    <!-- Introduction -->
+                    <div>
+                        <h4 class="text-classic-gold font-bold uppercase tracking-wider mb-4 border-b border-gray-100 pb-2">Introduction</h4>
+                        <ul class="space-y-4 text-classic-charcoal/80 text-sm leading-relaxed">
+                            <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Purpose:</span>
+                                <span>To propose a community-based program to reduce plastic waste in Colombo city.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Credibility:</span>
+                                <span>Based on environmental data from local authorities showing rising waste levels.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Problem:</span>
+                                <span>Colombo faces severe plastic accumulation in waterways and public spaces.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Background:</span>
+                                <span>Sri Lanka generates thousands of tons of plastic annually; much remains unmanaged.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Significance:</span>
+                                <span>Plastic pollution harms tourism, marine life, and public health.</span>
+                            </li>
+                             <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Solution:</span>
+                                <span>Establish recycling points, awareness programs, and community cleanup teams.</span>
+                            </li>
+                             <li class="flex gap-3">
+                                <span class="text-classic-gold font-bold min-w-[80px]">Preview:</span>
+                                <span>This proposal discusses the problem, solution framework, and implementation.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Discussion -->
+                    <div>
+                        <h4 class="text-classic-gold font-bold uppercase tracking-wider mb-4 border-b border-gray-100 pb-2">Discussion</h4>
+                        <div class="space-y-6">
+                            <div class="bg-classic-cream p-4 rounded-lg border-l-4 border-classic-green">
+                                <span class="block font-bold text-classic-green text-xs uppercase mb-1">The Problem</span>
+                                <p class="text-sm text-classic-charcoal/80">Overuse of single-use plastics and insufficient recycling systems.</p>
+                            </div>
+                            
+                            <div class="bg-classic-cream p-4 rounded-lg border-l-4 border-classic-gold">
+                                <span class="block font-bold text-classic-green text-xs uppercase mb-1">The Solution</span>
+                                <p class="text-sm text-classic-charcoal/80">Implement city-wide plastic collection bins, youth-led awareness sessions, and monthly beach cleanups.</p>
+                            </div>
+
+                            <div class="bg-classic-cream p-4 rounded-lg border-l-4 border-classic-charcoal">
+                                <span class="block font-bold text-classic-green text-xs uppercase mb-1">The Context</span>
+                                <p class="text-sm text-classic-charcoal/80">Colombo Municipal Council and NGOs already support eco-friendly initiatives, making implementation feasible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-quote-right absolute bottom-4 right-6 text-6xl text-classic-lavender -z-0 opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed relative z-10 italic">
+                    "According to this session, we learnt about Project proposals. What is project?, What is project proposal, types of proposal, writing a proposal, purposes. Now I understand how to create proposal, and things to include. Also how to present"
+                </p>
+            </div>
+        </section>
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

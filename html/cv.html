@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crafting an Effective CV</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        /* A4 Paper Visual Style */
+        .a4-paper {
+            background-color: white;
+            width: 100%;
+            max-width: 210mm; /* A4 Width */
+            aspect-ratio: 1 / 1.414; /* A4 Ratio */
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e5e5;
+        }
+        .a4-paper:hover {
+            transform: translateY(-5px);
+        }
+        .dashed-upload {
+            width: 90%;
+            height: 90%;
+            border: 2px dashed #A4863D;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #F9F9F6;
+            color: #A4863D;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Crafting an Effective CV</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                Your Curriculum Vitae is your personal brochure.
+                <span class="block mt-2 italic text-classic-gold">Present your skills, qualifications, and experiences with precision.</span>
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Start Building
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Introduction -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-regular fa-file-lines text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">The First Impression</h2>
+            <p class="font-serif text-xl text-classic-charcoal italic leading-relaxed mb-8">
+                "A well-written CV helps you make a good first impression and increases your chances of being shortlisted for interviews."
+            </p>
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender text-left">
+                <p class="text-classic-charcoal/80">
+                    It is a complete overview of your educational background, work history, skills, and achievements. In a competitive market, clarity and formatting are just as important as the content itself.
+                </p>
+            </div>
+        </section>
+
+        <!-- Objectives Grid -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Lesson Objectives</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Obj 1 -->
+                <div class="flex items-start gap-4 bg-white p-6 rounded-lg shadow-sm hover-card border-l-4 border-classic-gold">
+                    <div class="bg-classic-green/10 p-2 rounded-full text-classic-green shrink-0"><i class="fa-solid fa-bullseye"></i></div>
+                    <p class="text-classic-charcoal text-sm font-medium pt-1">Understand the purpose and importance of a CV.</p>
+                </div>
+                <!-- Obj 2 -->
+                <div class="flex items-start gap-4 bg-white p-6 rounded-lg shadow-sm hover-card border-l-4 border-classic-gold">
+                    <div class="bg-classic-green/10 p-2 rounded-full text-classic-green shrink-0"><i class="fa-solid fa-ruler-combined"></i></div>
+                    <p class="text-classic-charcoal text-sm font-medium pt-1">Learn how to structure and format a visually appealing document.</p>
+                </div>
+                <!-- Obj 3 -->
+                <div class="flex items-start gap-4 bg-white p-6 rounded-lg shadow-sm hover-card border-l-4 border-classic-gold">
+                    <div class="bg-classic-green/10 p-2 rounded-full text-classic-green shrink-0"><i class="fa-solid fa-list-check"></i></div>
+                    <p class="text-classic-charcoal text-sm font-medium pt-1">Identify essential components (Experience, Skills, etc.).</p>
+                </div>
+                <!-- Obj 4 -->
+                <div class="flex items-start gap-4 bg-white p-6 rounded-lg shadow-sm hover-card border-l-4 border-classic-gold">
+                    <div class="bg-classic-green/10 p-2 rounded-full text-classic-green shrink-0"><i class="fa-solid fa-scissors"></i></div>
+                    <p class="text-classic-charcoal text-sm font-medium pt-1">Tailor your CV for specific job roles effectively.</p>
+                </div>
+                <!-- Obj 5 -->
+                <div class="flex items-start gap-4 bg-white p-6 rounded-lg shadow-sm hover-card border-l-4 border-classic-gold">
+                    <div class="bg-classic-green/10 p-2 rounded-full text-classic-green shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <p class="text-classic-charcoal text-sm font-medium pt-1">Avoid common mistakes made in CV writing.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Concepts Grid (2x2) -->
+        <section class="reveal">
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Impression Card -->
+                <div class="bg-classic-charcoal text-white p-8 rounded-xl shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-classic-gold opacity-10 rounded-bl-full group-hover:scale-110 transition-transform"></div>
+                    <h3 class="font-serif text-2xl text-classic-gold mb-4">Positive Impression</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">
+                        A visually clean, well-structured CV immediately captures attention. Good formatting, clarity, consistency, and error-free writing are key factors in building a professional reputation before you even walk in the door.
+                    </p>
+                </div>
+
+                <!-- Tailoring Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-classic-lavender relative overflow-hidden group">
+                     <div class="absolute top-0 right-0 w-32 h-32 bg-classic-green opacity-5 rounded-bl-full group-hover:scale-110 transition-transform"></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">Tailoring Strategy</h3>
+                    <p class="text-sm text-classic-charcoal/80 leading-relaxed">
+                        One size does not fit all. Highlight relevant skills and experiences that connect directly to the job description. This proves you have read the requirements and are a specific match.
+                    </p>
+                </div>
+
+                <!-- Research Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-classic-lavender relative overflow-hidden group">
+                     <div class="absolute top-0 right-0 w-32 h-32 bg-classic-green opacity-5 rounded-bl-full group-hover:scale-110 transition-transform"></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">Research & ATS</h3>
+                    <p class="text-sm text-classic-charcoal/80 leading-relaxed">
+                        Research the job and company to identify keywords. Including these phrases improves your chances of passing Applicant Tracking Systems (ATS) and reaching human eyes.
+                    </p>
+                </div>
+
+                <!-- Structure Card -->
+                <div class="bg-classic-cream p-8 rounded-xl border-l-4 border-classic-gold">
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">Structure & Format</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm text-classic-charcoal"><i class="fa-solid fa-check text-classic-gold"></i> Clear layout with headings & white space.</li>
+                        <li class="flex items-center gap-3 text-sm text-classic-charcoal"><i class="fa-solid fa-check text-classic-gold"></i> Consistent fonts, sizes, and styling.</li>
+                        <li class="flex items-center gap-3 text-sm text-classic-charcoal"><i class="fa-solid fa-check text-classic-gold"></i> Organized sections (reverse chronological).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anatomy of a CV -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">The Anatomy of a CV</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 border border-classic-lavender">
+                <div class="grid gap-6">
+                    <!-- Component Items -->
+                    <div class="flex gap-6 items-start group">
+                        <div class="w-12 h-12 rounded-full bg-classic-green/5 text-classic-green flex items-center justify-center font-serif font-bold text-lg shrink-0 group-hover:bg-classic-green group-hover:text-white transition-colors">1</div>
+                        <div>
+                            <h4 class="font-bold text-classic-charcoal text-lg">Personal Information</h4>
+                            <p class="text-sm text-gray-500">Name, contact details, LinkedIn profile (hyperlinked), and location.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-px bg-gray-100 ml-16"></div>
+
+                    <div class="flex gap-6 items-start group">
+                        <div class="w-12 h-12 rounded-full bg-classic-green/5 text-classic-green flex items-center justify-center font-serif font-bold text-lg shrink-0 group-hover:bg-classic-green group-hover:text-white transition-colors">2</div>
+                        <div>
+                            <h4 class="font-bold text-classic-charcoal text-lg">Professional Summary</h4>
+                            <p class="text-sm text-gray-500">A brief, punchy introduction to your skills, current status, and career goals.</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-gray-100 ml-16"></div>
+
+                    <div class="flex gap-6 items-start group">
+                        <div class="w-12 h-12 rounded-full bg-classic-green/5 text-classic-green flex items-center justify-center font-serif font-bold text-lg shrink-0 group-hover:bg-classic-green group-hover:text-white transition-colors">3</div>
+                        <div>
+                            <h4 class="font-bold text-classic-charcoal text-lg">Work Experience</h4>
+                            <p class="text-sm text-gray-500">Reverse chronological order. Focus on roles, responsibilities, and <strong>quantifiable achievements</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-gray-100 ml-16"></div>
+
+                    <div class="flex gap-6 items-start group">
+                        <div class="w-12 h-12 rounded-full bg-classic-green/5 text-classic-green flex items-center justify-center font-serif font-bold text-lg shrink-0 group-hover:bg-classic-green group-hover:text-white transition-colors">4</div>
+                        <div>
+                            <h4 class="font-bold text-classic-charcoal text-lg">Education</h4>
+                            <p class="text-sm text-gray-500">Degrees, institutions, dates attended. (GPA only if impressive/recent).</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-gray-100 ml-16"></div>
+
+                     <div class="flex gap-6 items-start group">
+                        <div class="w-12 h-12 rounded-full bg-classic-green/5 text-classic-green flex items-center justify-center font-serif font-bold text-lg shrink-0 group-hover:bg-classic-green group-hover:text-white transition-colors">5</div>
+                        <div>
+                            <h4 class="font-bold text-classic-charcoal text-lg">Skills & Achievements</h4>
+                            <p class="text-sm text-gray-500">Hard skills (Software, Languages) & Soft skills. Certifications and awards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Placeholder / Upload Section -->
+  <section class="reveal bg-classic-charcoal/5 py-16 px-4 -mx-6 md:-mx-0 rounded-none md:rounded-3xl">
+    <div class="text-center mb-10">
+        <h2 class="font-serif text-3xl md:text-4xl text-classic-green mb-2">My CV</h2>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-8 justify-center overflow-x-auto pb-8">
+        
+        <!-- Page 1 -->
+        <div class="a4-paper group cursor-pointer">
+            <img src="img/front.png" class="w-full h-full object-cover rounded-xl" />
+        </div>
+
+        <!-- Page 2 -->
+        <div class="a4-paper group cursor-pointer">
+            <img src="img/back.png" class="w-full h-full object-cover rounded-xl" />
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-pen-nib absolute top-4 right-6 text-2xl text-classic-gold opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed italic">
+                    "This lesson taught me how valuable a strong CV is in presenting myself professionally. By understanding structure, clarity, and customization, I now feel more confident in creating a CV that can effectively support my career goals."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

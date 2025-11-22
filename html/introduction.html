@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Professional Skills</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        /* Johari Window Grid */
+        .johari-grid {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 10px;
+        }
+        .johari-label-top { text-align: center; font-weight: bold; color: #0E300E; padding-bottom: 5px; }
+        .johari-label-side { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: bold; color: #0E300E; padding-right: 5px; }
+        .johari-box {
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .johari-box:hover { transform: scale(1.02); z-index: 10; }
+        .johari-open { background-color: #A4863D; color: white; } /* Gold */
+        .johari-blind { background-color: #333333; color: white; } /* Charcoal */
+        .johari-hidden { background-color: #0E300E; color: white; } /* Green */
+        .johari-unknown { background-color: #E6E6FA; color: #333; border: 2px dashed #333; } /* Lavender */
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Professional Skills</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                Not just technical ability, but the art of interaction.
+                <span class="block mt-2 italic text-classic-gold">Adaptability. Communication. Leadership.</span>
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Start Learning
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Intro Section -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-briefcase text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Employability Skills</h2>
+            <p class="font-serif text-xl text-classic-charcoal italic leading-relaxed mb-8">
+                "Professional skills are not about technical or job-specific skill; instead, they focus on how we communicate, interact, and work with others."
+            </p>
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender text-left">
+                <p class="text-classic-charcoal/80">
+                    These skills make a person more adaptable and capable in any workplace. They help a person obtain a job, perform effectively, and support ongoing professional growth.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skill Types Grid (3 Columns) -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Classifying Workplace Skills</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Technical -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-t-4 border-classic-charcoal group">
+                    <div class="w-14 h-14 bg-classic-charcoal/10 rounded-full flex items-center justify-center text-classic-charcoal mb-6 group-hover:bg-classic-charcoal group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-3">Technical Skills</h3>
+                    <p class="text-classic-charcoal/70 text-sm leading-relaxed">Job-specific abilities needed for certain industries (e.g., Coding, Accounting, Machine Operation).</p>
+                </div>
+
+                <!-- Soft -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-t-4 border-classic-gold group">
+                    <div class="w-14 h-14 bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-6 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-3">Soft Skills</h3>
+                    <p class="text-classic-charcoal/70 text-sm leading-relaxed">Interpersonal abilities. Communication, emotional intelligence, and knowing how to interact effectively.</p>
+                </div>
+
+                <!-- Transferable -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-t-4 border-classic-green group">
+                     <div class="w-14 h-14 bg-classic-green/10 rounded-full flex items-center justify-center text-classic-green mb-6 group-hover:bg-classic-green group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-3">Transferable Skills</h3>
+                    <p class="text-classic-charcoal/70 text-sm leading-relaxed">Flexible skills used across different professions, such as problem-solving, adaptability, and leadership.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values/Beliefs 2x2 Grid -->
+        <section class="reveal bg-classic-cream p-10 md:p-16 rounded-3xl relative overflow-hidden">
+             <!-- Background Decoration -->
+             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-classic-green via-classic-gold to-classic-charcoal"></div>
+             
+             <div class="text-center mb-12 relative z-10">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">The Foundation of Character</h2>
+                <p class="text-classic-charcoal/60 mt-2">The internal drivers that shape professional behavior.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 relative z-10">
+                <!-- Values -->
+                <div class="flex gap-4 p-4">
+                    <div class="text-3xl text-classic-gold"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div>
+                        <h3 class="font-bold text-classic-green uppercase tracking-wider mb-2">Values</h3>
+                        <p class="text-sm text-classic-charcoal/80">Principles guiding decisions—Honesty, Integrity, Respect, Responsibility, Compassion.</p>
+                    </div>
+                </div>
+
+                <!-- Beliefs -->
+                <div class="flex gap-4 p-4">
+                    <div class="text-3xl text-classic-gold"><i class="fa-solid fa-eye"></i></div>
+                    <div>
+                        <h3 class="font-bold text-classic-green uppercase tracking-wider mb-2">Beliefs</h3>
+                        <p class="text-sm text-classic-charcoal/80">How we see ourselves and the world—Self-efficacy, Growth mindset, Optimism.</p>
+                    </div>
+                </div>
+
+                <!-- Attitude -->
+                <div class="flex gap-4 p-4">
+                    <div class="text-3xl text-classic-gold"><i class="fa-solid fa-masks-theater"></i></div>
+                    <div>
+                        <h3 class="font-bold text-classic-green uppercase tracking-wider mb-2">Attitude</h3>
+                        <p class="text-sm text-classic-charcoal/80">How we react to situations—Positive attitude, Open-mindedness, Confidence.</p>
+                    </div>
+                </div>
+
+                <!-- Character -->
+                <div class="flex gap-4 p-4">
+                    <div class="text-3xl text-classic-gold"><i class="fa-solid fa-gem"></i></div>
+                    <div>
+                        <h3 class="font-bold text-classic-green uppercase tracking-wider mb-2">Character</h3>
+                        <p class="text-sm text-classic-charcoal/80">Moral qualities defining reputation—Trustworthiness, Caring, Fairness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Johari Window (Custom CSS Grid) -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">The Johari Window</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/3">
+                    <p class="text-classic-charcoal/80 leading-relaxed mb-6">
+                        This model helps us understand which parts of ourselves are known or unknown to others. Learning about our strengths and weaknesses helps improve professional skills and communication.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><div class="w-3 h-3 bg-classic-gold rounded-full"></div> <strong>Open:</strong> Public Knowledge</li>
+                        <li class="flex items-center gap-2"><div class="w-3 h-3 bg-classic-charcoal rounded-full"></div> <strong>Blind:</strong> Others know, you don't</li>
+                        <li class="flex items-center gap-2"><div class="w-3 h-3 bg-classic-green rounded-full"></div> <strong>Hidden:</strong> You know, others don't</li>
+                        <li class="flex items-center gap-2"><div class="w-3 h-3 border border-classic-charcoal rounded-full"></div> <strong>Unknown:</strong> Discovery zone</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Matrix -->
+                <div class="md:w-2/3 w-full bg-white p-6 rounded-xl shadow-lg border border-classic-lavender">
+                    <div class="johari-grid">
+                        <!-- Labels -->
+                        <div></div> <!-- Empty Corner -->
+                        <div class="johari-label-top">Known to Self</div>
+                        <div class="johari-label-top">Not Known to Self</div>
+                        
+                        <div class="johari-label-side">Known to Others</div>
+                        <!-- Quadrant 1 -->
+                        <div class="johari-box johari-open">
+                            <i class="fa-solid fa-door-open text-2xl mb-2"></i>
+                            <h4 class="font-bold uppercase text-sm">Open Area</h4>
+                            <p class="text-xs opacity-80">Public Self</p>
+                        </div>
+                        <!-- Quadrant 2 -->
+                        <div class="johari-box johari-blind">
+                            <i class="fa-solid fa-eye-slash text-2xl mb-2"></i>
+                            <h4 class="font-bold uppercase text-sm">Blind Spot</h4>
+                            <p class="text-xs opacity-80">Feedback Zone</p>
+                        </div>
+
+                        <div class="johari-label-side">Not Known to Others</div>
+                        <!-- Quadrant 3 -->
+                        <div class="johari-box johari-hidden">
+                            <i class="fa-solid fa-mask text-2xl mb-2"></i>
+                            <h4 class="font-bold uppercase text-sm">Hidden Area</h4>
+                            <p class="text-xs opacity-80">Private Self</p>
+                        </div>
+                        <!-- Quadrant 4 -->
+                        <div class="johari-box johari-unknown">
+                            <i class="fa-solid fa-question text-2xl mb-2"></i>
+                            <h4 class="font-bold uppercase text-sm">Unknown Area</h4>
+                            <p class="text-xs opacity-80">Unconscious</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development Tips -->
+        <section class="reveal bg-classic-charcoal text-classic-lavender rounded-xl p-10 md:p-16 shadow-xl">
+             <div class="flex items-center gap-4 mb-8">
+                <h2 class="font-serif text-3xl text-classic-gold">Developing Excellence</h2>
+                <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/5 p-6 rounded-lg border border-white/10 hover:border-classic-gold transition-colors">
+                    <div class="text-classic-gold text-xl mb-3"><i class="fa-solid fa-infinity"></i></div>
+                    <h3 class="font-bold text-white mb-2">Continuous Learning</h3>
+                    <p class="text-sm opacity-70">Never stop upskilling.</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-lg border border-white/10 hover:border-classic-gold transition-colors">
+                    <div class="text-classic-gold text-xl mb-3"><i class="fa-solid fa-person-digging"></i></div>
+                    <h3 class="font-bold text-white mb-2">Practice</h3>
+                    <p class="text-sm opacity-70">Apply skills in real scenarios.</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-lg border border-white/10 hover:border-classic-gold transition-colors">
+                    <div class="text-classic-gold text-xl mb-3"><i class="fa-solid fa-comments"></i></div>
+                    <h3 class="font-bold text-white mb-2">Seek Feedback</h3>
+                    <p class="text-sm opacity-70">Constructive criticism fuels growth.</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-lg border border-white/10 hover:border-classic-gold transition-colors">
+                    <div class="text-classic-gold text-xl mb-3"><i class="fa-solid fa-mountain"></i></div>
+                    <h3 class="font-bold text-white mb-2">Embrace Challenges</h3>
+                    <p class="text-sm opacity-70">Step out of your comfort zone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-pen-nib absolute top-4 right-6 text-2xl text-classic-gold opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed italic">
+                    "Through this lecture, I learned that professional skills like communication, teamwork, problem-solving, and time management are essential for career success. Understanding values, beliefs, attitudes, and character also helps shape how we act. Developing these skills through practice and feedback supports growth in our professional journeys."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PSs</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

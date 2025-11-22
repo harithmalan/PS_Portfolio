@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Skills Portfolio 2025 | M.H. Malan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #F9F9F6; color: #333333; overflow-x: hidden; }
+
+        /* Staggered Animation Delay for Cards */
+        .card-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-800 { animation-delay: 800ms; }
+        .delay-900 { animation-delay: 900ms; }
+
+        /* Luxury Hover Effect */
+        .module-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(164, 134, 61, 0), rgba(164, 134, 61, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(14, 48, 14, 0.1);
+            border-color: #A4863D;
+        }
+        .module-card:hover::before { opacity: 1; }
+        .module-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: #A4863D;
+        }
+        .module-card:hover .view-btn {
+            background-color: #0E300E;
+            color: white;
+            border-color: #0E300E;
+        }
+
+        /* Gold Frame for Profile/ID */
+        .profile-badge {
+            border: 1px solid #A4863D;
+            padding: 8px 24px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #0E300E;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Header -->
+    <header class="relative min-h-[60vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden bg-white">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2 animate-float"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-gold opacity-5 rounded-full filter blur-3xl translate-x-1/2 translate-y-1/2 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+
+        <!-- Identity Block -->
+        <div class="relative z-10 animate-fade-in-up">
+            <div class="mb-8">
+                <span class="profile-badge">
+                    <i class="fa-solid fa-user-graduate text-classic-gold"></i> M.H. Malan
+                </span>
+                <span class="profile-badge ml-4">
+                    <i class="fa-solid fa-id-card text-classic-gold"></i> SA24610077
+                </span>
+            </div>
+            <br><br>
+
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight tracking-tight">
+                Professional Skills<br>
+                <span class="text-classic-gold italic">Portfolio 2025</span>
+            </h1>
+            
+            <div class="h-1 w-32 bg-gradient-to-r from-transparent via-classic-charcoal to-transparent mx-auto mb-8 opacity-20"></div>
+            
+            <p class="text-lg md:text-xl text-classic-charcoal/70 max-w-2xl mx-auto font-light">
+                A curated collection of modules demonstrating excellence in communication, leadership, and strategic thinking.
+            </p>
+        </div>
+
+    </header>
+
+    <!-- Module Grid -->
+    <main id="modules" class="max-w-7xl mx-auto px-6 py-24">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- 1. Professional Skills -->
+            <a href="html/introduction.html" class="module-card card-reveal delay-100 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Foundation</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Introduction to Professional Skills</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Defining employability, soft skills vs technical skills, and the Johari Window model for self-awareness.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 3. CV Writing -->
+            <a href="html/cv.html" class="module-card card-reveal delay-300 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Career</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">CV Writing Mastery</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Crafting effective resumes, understanding ATS requirements, and structuring professional history.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 7. Research Skills -->
+            <a href="html/research.html" class="module-card card-reveal delay-700 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Academic</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Research Skills</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Structured methodology, components of a research paper, abstract writing (4 Cs), and title formulation.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 5. Email & Phone Etiquette -->
+            <a href="html/email.html" class="module-card card-reveal delay-500 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Communication</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Email & Telephone Etiquette</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Professional written communication standards, forwarding rules, and workplace telephone conduct.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 4. Dining Etiquette -->
+            <a href="html/dine.html" class="module-card card-reveal delay-400 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Social</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Dining Etiquette</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Table settings, utensil handling, silent signals, and general conduct for formal dining occasions.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 8. Project Proposal -->
+            <a href="html/perposal.html" class="module-card card-reveal delay-800 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Strategy</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Project Proposal</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Structuring formal proposals: Introduction, Problem Definition, Solution, and Context (Colombo Pollution Case Study).</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 2. Emotional Intelligence -->
+            <a href="html/emortionalIntel.html" class="module-card card-reveal delay-200 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Psychology</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Emotional Intelligence</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">Mastering Goleman’s competencies: Self-awareness, regulation, motivation, empathy, and social skills.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+
+            <!-- 6. Survival Task -->
+            <a href="html/survival.html" class="module-card card-reveal delay-600 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Leadership</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Survival Task Simulation</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">"Deserted Island" team activity focusing on consensus building, strategic resource management, and leadership.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- 9. Community Project -->
+            <a href="html/community.html" class="module-card card-reveal delay-900 block bg-white p-8 rounded-xl border border-classic-lavender shadow-sm group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="card-icon text-4xl text-classic-green/20 transition-transform duration-500">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <span class="text-xs font-bold text-classic-gold uppercase tracking-widest">Impact</span>
+                </div>
+                <h3 class="font-serif text-2xl text-classic-charcoal mb-3 group-hover:text-classic-green transition-colors">Community Project</h3>
+                <p class="text-sm text-gray-500 mb-6 line-clamp-3">"English Day 2025 - Mirror Wall". A collaborative execution of an interactive art installation event.</p>
+                <div class="view-btn inline-flex items-center gap-2 px-4 py-2 border border-classic-charcoal/20 rounded-full text-xs uppercase font-bold text-classic-charcoal transition-colors">
+                    View Module <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Elegant Footer -->
+    <footer class="bg-classic-charcoal text-white py-20 relative overflow-hidden">
+        <!-- Decorative Gold Circle -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-classic-gold opacity-10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <i class="fa-solid fa-signature text-5xl text-classic-gold mb-8 block opacity-80"></i>
+            
+            <h2 class="font-serif text-3xl md:text-4xl mb-6">Thank You for Visiting</h2>
+            
+            <p class="text-classic-lavender/70 text-lg leading-relaxed mb-12 font-light">
+                Thank you for reaching out to my portfolio. This collection represents my journey through professional development, demonstrating my commitment to growth, leadership, and excellence in every endeavor.
+            </p>
+
+            <div class="inline-block h-px w-24 bg-classic-gold/50 mb-8"></div>
+
+            <div class="text-sm text-classic-lavender/50 uppercase tracking-widest">
+                <p class="mb-2">M.H. Malan &bull; SA24610077</p>
+                <p>&copy; 2025 Professional Skills</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

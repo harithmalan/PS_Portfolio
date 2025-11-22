@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email & Telephone Etiquette</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Email & Telephone Etiquette</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                How we communicate defines our professional image.
+                <span class="block mt-2 italic text-classic-gold">Clarity. Respect. Professionalism.</span>
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Master the Protocol
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Introduction -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-comments text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">The Art of Connection</h2>
+            <p class="font-serif text-xl text-classic-charcoal italic leading-relaxed mb-8">
+                "Etiquette refers to the correct and polite way to behave in specific situations."
+            </p>
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender text-left">
+                <p class="text-classic-charcoal/80">
+                    Good communication skills are vital. How we communicate with teachers, professors, coworkers, or employers directly affects our professional image and relationships. It bridges the gap between talent and success.
+                </p>
+            </div>
+        </section>
+
+        <!-- Email Etiquette Section -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Email Protocols</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Rules Column (Span 2) -->
+                <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-solid fa-heading text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Subject & Greeting</h3>
+                        <p class="text-xs text-gray-500">Always include a clear subject line and a proper professional greeting.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-solid fa-font text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Avoid Caps</h3>
+                        <p class="text-xs text-gray-500">Using ALL CAPS is perceived as shouting. Keep it standard case.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-solid fa-lock text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Confidentiality</h3>
+                        <p class="text-xs text-gray-500">Do not share sensitive information via unsecured email channels.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-solid fa-spell-check text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Grammar & Tone</h3>
+                        <p class="text-xs text-gray-500">Use correct grammar. Keep language positive. Think before you send.</p>
+                    </div>
+                     <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-regular fa-face-smile text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Limit Emojis</h3>
+                        <p class="text-xs text-gray-500">Be careful with abbreviations and emojis; maintain a formal tone.</p>
+                    </div>
+                     <div class="bg-white p-5 rounded-lg shadow-sm hover-card border-l-4 border-classic-green">
+                        <i class="fa-solid fa-share text-classic-gold mb-2"></i>
+                        <h3 class="font-bold text-classic-charcoal">Relevance</h3>
+                        <p class="text-xs text-gray-500">Avoid forwarding unrelated or chain emails to colleagues.</p>
+                    </div>
+                </div>
+
+                <!-- Forwarding Rules Column (Span 1) -->
+                <div class="bg-classic-charcoal text-classic-lavender p-8 rounded-xl shadow-lg flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-classic-gold opacity-10 rounded-bl-full"></div>
+                    <h3 class="font-serif text-2xl text-classic-gold mb-6">Forwarding Rules</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-pen-nib text-classic-gold mt-1"></i>
+                            <span>Add a <strong>personal note</strong> before forwarding context.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-filter text-classic-gold mt-1"></i>
+                            <span>Forward only if it is truly valuable or meaningful.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-ban text-classic-gold mt-1"></i>
+                            <span><strong>Never</strong> forward chain messages.</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                        <p class="text-xs font-bold text-classic-gold uppercase tracking-widest">Golden Rule</p>
+                        <p class="text-sm italic opacity-80 mt-2">"Emails are permanent records—always write responsibly."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Class Activity & Social Media -->
+        <section class="reveal bg-classic-cream p-8 md:p-12 rounded-2xl border border-classic-lavender">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="flex-1">
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">
+                        <i class="fa-solid fa-users-viewfinder text-classic-gold mr-2"></i> Class Activity
+                    </h3>
+                    <p class="text-classic-charcoal/80 leading-relaxed mb-4">
+                        We analyzed a sample email to identify mistakes and correct them using proper etiquette. This practical exercise helped strengthen our professional writing and communication skills.
+                    </p>
+                </div>
+                
+                <!-- Social Media Alert Card -->
+                <div class="flex-1 bg-white p-6 rounded-xl shadow-md border-l-4 border-red-400 w-full">
+                    <h4 class="font-bold text-classic-charcoal mb-2 flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-classic-gold"></i> Social Media Awareness
+                    </h4>
+                    <p class="text-sm text-gray-600 mb-3">
+                        Employers and universities often check applicants’ profiles.
+                    </p>
+                    <div class="bg-red-50 text-red-700 px-4 py-2 rounded text-xs font-bold inline-block">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Maintain a positive online presence.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Telephone Etiquette Section -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Telephone Etiquette</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Phone Rule 1 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-bell-slash"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">Silence is Golden</h3>
+                    <p class="text-sm text-gray-600">Turn the ringer off or use vibrate mode to avoid disturbing colleagues.</p>
+                </div>
+
+                <!-- Phone Rule 2 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-star-of-life"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">Urgency Only</h3>
+                    <p class="text-sm text-gray-600">Limit personal calls to emergencies or urgent matters during work hours.</p>
+                </div>
+
+                <!-- Phone Rule 3 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-voicemail"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">Activate Voicemail</h3>
+                    <p class="text-sm text-gray-600">Allow callers to leave messages when you are busy, rather than interrupting tasks.</p>
+                </div>
+
+                <!-- Phone Rule 4 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-person-booth"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">Find Privacy</h3>
+                    <p class="text-sm text-gray-600">Take calls away from shared spaces to maintain privacy and reduce noise.</p>
+                </div>
+
+                <!-- Phone Rule 5 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-restroom"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">No Restroom Calls</h3>
+                    <p class="text-sm text-gray-600">It is disrespectful and highly unprofessional. Wait until you are out.</p>
+                </div>
+
+                 <!-- Phone Rule 6 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold text-center">
+                    <div class="text-3xl text-classic-gold mb-4"><i class="fa-solid fa-handshake-slash"></i></div>
+                    <h3 class="font-bold text-classic-green mb-2">Respect Meetings</h3>
+                    <p class="text-sm text-gray-600">Avoid phone use in meetings. Focus fully on the discussion at hand.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-pen-nib absolute top-4 right-6 text-2xl text-classic-gold opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed italic">
+                    "Through this lesson, I learned the importance of maintaining professionalism in email and phone communication. Proper etiquette helps build trust, shows respect, and strengthens workplace relationships. Understanding these rules prepares me for academic and professional environments where communication plays a major role."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

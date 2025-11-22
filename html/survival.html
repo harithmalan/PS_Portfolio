@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survival Task: Deserted Island</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        /* Table Styles */
+        .classic-table th {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Survival Task</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                A strategic exercise in decision-making, cooperation, and consensus-building.
+                <span class="block mt-2 italic text-classic-gold">Scenario: Deserted Island - "Cooperate Castaways"</span>
+            </p>
+            <div class="mt-12">
+                <a href="#briefing" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    View Mission Report
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="briefing" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Mission Summary -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-plane-slash text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Mission Summary</h2>
+            <p class="font-serif text-xl text-classic-charcoal italic leading-relaxed mb-8">
+                "Our team was on a charter flight for a company retreat that crash-landed near a deserted island in the Pacific Ocean."
+            </p>
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender">
+                <p class="text-classic-charcoal/80">Everyone survived, but communication devices were damaged. The challenge: Choose <strong>8 out of 16</strong> available items to guarantee survival until rescue arrives.</p>
+            </div>
+        </section>
+
+        <!-- Team Members -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">The Squad</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Member 1 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                    <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">M.H. Malan</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610077</p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-chess-knight"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">D. Dilrukshan</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610214</p>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">A.I. Piyumali</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610165</p>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">I.D. Bambaredage</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610163</p>
+                </div>
+
+                 <!-- Member 5 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">A.I. Nandasena</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610157</p>
+                </div>
+
+
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                    <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">W.A.S.N.D. Wickckramarachchi</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610195</p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-chess-knight"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">E.T. Kamalenthiran </h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610095</p>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">E. Komaharishian</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610100</p>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">J. Kishore</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610148</p>
+                </div>
+
+                 <!-- Member 5 -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-b-4 border-classic-gold text-center group">
+                     <div class="w-12 h-12 mx-auto bg-classic-gold/10 rounded-full flex items-center justify-center text-classic-gold mb-3 group-hover:bg-classic-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="font-bold text-classic-green text-sm uppercase tracking-wide">K.Kiruthigan</h3>
+                    <p class="text-xs text-gray-500 mt-1">SA24610190</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Items Chosen Table -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Inventory Selected</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-classic-lavender">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left classic-table">
+                        <thead class="bg-classic-green text-white">
+                            <tr>
+                                <th class="p-4 w-16 text-center text-classic-gold">#</th>
+                                <th class="p-4">Item</th>
+                                <th class="p-4">Strategic Reasoning</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-classic-lavender">
+                            <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">1</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Box of Energy Bars</td>
+                                <td class="p-4 text-gray-600">The only food source available immediately.</td>
+                            </tr>
+                            <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">2</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Solar Flashlight</td>
+                                <td class="p-4 text-gray-600">Sustainable light source at night; no batteries needed.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">3</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Box of Matches</td>
+                                <td class="p-4 text-gray-600">Essential for warmth, cooking, and signaling rescue.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">4</td>
+                                <td class="p-4 font-bold text-classic-charcoal">First Aid Kit</td>
+                                <td class="p-4 text-gray-600">Crucial for treating injuries and preventing infection.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">5</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Pocket Knife</td>
+                                <td class="p-4 text-gray-600">Multi-purpose tool for cutting, protection, and preparation.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">6</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Fishing Net</td>
+                                <td class="p-4 text-gray-600">Provides a sustainable, long-term food source.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">7</td>
+                                <td class="p-4 font-bold text-classic-charcoal">1-liter Water Bottles (5)</td>
+                                <td class="p-4 text-gray-600">Vital for immediate hydration.</td>
+                            </tr>
+                             <tr class="hover:bg-classic-cream transition-colors">
+                                <td class="p-4 text-center text-classic-gold font-bold">8</td>
+                                <td class="p-4 font-bold text-classic-charcoal">Rope (15 meters)</td>
+                                <td class="p-4 text-gray-600">Versatile utility for shelter building and rescue.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Items Ignored Table -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl text-gray-400">Items Discarded</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl shadow-sm overflow-hidden border border-gray-200 opacity-80 hover:opacity-100 transition-opacity">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left classic-table">
+                        <thead class="bg-gray-200 text-classic-charcoal">
+                            <tr>
+                                <th class="p-4 w-16 text-center">#</th>
+                                <th class="p-4">Item</th>
+                                <th class="p-4">Rejection Reasoning</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                             <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">1</td>
+                                <td class="p-4 font-bold text-gray-600">Inflatable Raft</td>
+                                <td class="p-4 text-gray-500 text-sm">Not needed unless stranded far from land/escaping.</td>
+                            </tr>
+                            <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">2</td>
+                                <td class="p-4 font-bold text-gray-600">Corporate Laptop</td>
+                                <td class="p-4 text-gray-500 text-sm">Useless without power/internet; no survival utility.</td>
+                            </tr>
+                            <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">3</td>
+                                <td class="p-4 font-bold text-gray-600">Pacific Map</td>
+                                <td class="p-4 text-gray-500 text-sm">Useless without navigation tools or known coordinates.</td>
+                            </tr>
+                            <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">4</td>
+                                <td class="p-4 font-bold text-gray-600">Satellite Phone</td>
+                                <td class="p-4 text-gray-500 text-sm">Damaged condition renders it dead weight.</td>
+                            </tr>
+                             <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">5</td>
+                                <td class="p-4 font-bold text-gray-600">2-Person Tent</td>
+                                <td class="p-4 text-gray-500 text-sm">Insufficient for whole team; creates inequality.</td>
+                            </tr>
+                             <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">6</td>
+                                <td class="p-4 font-bold text-gray-600">Laser Pointer</td>
+                                <td class="p-4 text-gray-500 text-sm">No practical survival purpose.</td>
+                            </tr>
+                             <tr class="hover:bg-white transition-colors">
+                                <td class="p-4 text-center text-gray-400 font-bold">7</td>
+                                <td class="p-4 font-bold text-gray-600">Company Flag</td>
+                                <td class="p-4 text-gray-500 text-sm">Symbolic only; zero utility.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Group Image Section -->
+        <section class="reveal max-w-4xl mx-auto">
+             <div class="bg-white p-4 rounded-xl shadow-lg gold-frame">
+                <!-- Fallback image used since local 'grpImg.png' won't load -->
+                <img 
+                    src="GrpImg.jpeg" 
+                    alt="Team Group Photo" 
+                    class="w-full h-96 object-cover rounded-lg grayscale hover:grayscale-0 transition-all duration-1000"
+                    onerror="this.parentElement.innerHTML='<div class=\'p-20 text-center text-gray-400 flex flex-col items-center\'><i class=\'fa-solid fa-image text-4xl mb-4\'></i><span>Group Image Placeholder</span></div>'"
+                />
+                <p class="text-center text-xs text-gray-400 mt-2 uppercase tracking-widest">Mission Team Archive</p>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-quote-right absolute bottom-4 right-6 text-6xl text-classic-lavender -z-0 opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed relative z-10 italic">
+                    "My ability to manage emotional intelligence and collaborate with others was enhanced by this activity. Together, we had to handle divergent viewpoints, maintain composure under duress, and reach the right judgements."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

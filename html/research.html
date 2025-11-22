@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Skills & Methodology</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Research Skills</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                Good research requires planning, analysis, and structured writing.
+                <span class="block mt-2 italic text-classic-gold">Find. Study. Present.</span>
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Start Researching
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Introduction -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-magnifying-glass-chart text-4xl text-classic-gold/20 mb-4"></i>
+            <h2 class="font-serif text-3xl text-classic-green mb-6">The Foundation</h2>
+            <p class="font-serif text-xl text-classic-charcoal italic leading-relaxed mb-8">
+                "A research paper is a formal document that explains what you studied, why you studied it, how you studied it, and what you found."
+            </p>
+            <div class="bg-classic-cream p-6 rounded-lg border border-classic-lavender text-left">
+                <p class="text-classic-charcoal/80">
+                    Research skills help you find information and present findings in a proper academic format. It is the bridge between curiosity and knowledge.
+                </p>
+            </div>
+        </section>
+
+        <!-- Components Grid (12 Steps) -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Structure of Research</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Item 1: Title -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">1</div>
+                    <h3 class="font-bold text-classic-green mb-2">Title</h3>
+                    <p class="text-sm text-gray-600 mb-3">Tells the reader what your research is about. Must be clear and specific.</p>
+                    <div class="text-xs bg-classic-cream p-2 rounded border border-classic-lavender">
+                        <div class="flex items-center gap-2 mb-1"><i class="fa-solid fa-xmark text-red-400"></i> <span class="opacity-60">"Marketing"</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-check text-classic-green"></i> <span class="font-bold">"Impact of Digital..."</span></div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Authors -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">2</div>
+                    <h3 class="font-bold text-classic-green mb-2">Author/s</h3>
+                    <p class="text-sm text-gray-600">Full names, correct spelling, institutional details, and the corresponding author contact.</p>
+                </div>
+
+                <!-- Item 3: TOC -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">3</div>
+                    <h3 class="font-bold text-classic-green mb-2">Table of Contents</h3>
+                    <p class="text-sm text-gray-600">Lists all sections and page numbers for easy navigation.</p>
+                </div>
+
+                <!-- Item 4: Declaration -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">4</div>
+                    <h3 class="font-bold text-classic-green mb-2">Declaration</h3>
+                    <p class="text-sm text-gray-600">A formal statement confirming the work is your own original effort.</p>
+                </div>
+
+                <!-- Item 5: Acknowledgments -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">5</div>
+                    <h3 class="font-bold text-classic-green mb-2">Acknowledgments</h3>
+                    <p class="text-sm text-gray-600">Gratitude to teachers, supervisors, and anyone who assisted you.</p>
+                </div>
+
+                <!-- Item 6: Abstract -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">6</div>
+                    <h3 class="font-bold text-classic-green mb-2">Abstract</h3>
+                    <p class="text-sm text-gray-600 mb-2">A 150–250 word summary. The "movie trailer" for your research.</p>
+                    <ul class="text-xs list-disc list-inside opacity-70">
+                        <li>Purpose</li>
+                        <li>Methods</li>
+                        <li>Results</li>
+                        <li>Conclusions</li>
+                    </ul>
+                </div>
+
+                <!-- Item 7: Introduction -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">7</div>
+                    <h3 class="font-bold text-classic-green mb-2">Introduction</h3>
+                    <p class="text-sm text-gray-600">Provides background, importance, current knowledge, and specific focus.</p>
+                </div>
+
+                <!-- Item 8: Literature Review -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">8</div>
+                    <h3 class="font-bold text-classic-green mb-2">Literature Review</h3>
+                    <p class="text-sm text-gray-600 mb-2">Discusses previous studies and identifies research gaps.</p>
+                    <div class="text-xs bg-classic-cream p-2 rounded italic opacity-80">"Previous studies did not examine..."</div>
+                </div>
+
+                <!-- Item 9: Methods -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">9</div>
+                    <h3 class="font-bold text-classic-green mb-2">Material & Methods</h3>
+                    <p class="text-sm text-gray-600">Explains the 'How': tools, participants, procedures, and analysis methods.</p>
+                </div>
+
+                 <!-- Item 10: Results -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">10</div>
+                    <h3 class="font-bold text-classic-green mb-2">Results & Discussion</h3>
+                    <p class="text-sm text-gray-600"><strong>Results:</strong> Data, charts, tables.<br><strong>Discussion:</strong> Meaning, reasons, comparisons.</p>
+                </div>
+
+                 <!-- Item 11: Conclusion -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">11</div>
+                    <h3 class="font-bold text-classic-green mb-2">Conclusion</h3>
+                    <p class="text-sm text-gray-600">Summarizes findings and future research. <span class="text-classic-gold">No new info here.</span></p>
+                </div>
+
+                 <!-- Item 12: References -->
+                <div class="bg-white p-6 rounded-lg hover-card shadow-sm border-t-4 border-classic-gold relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 text-5xl font-serif text-classic-charcoal/5 font-bold group-hover:text-classic-gold/10 transition-colors">12</div>
+                    <h3 class="font-bold text-classic-green mb-2">References</h3>
+                    <p class="text-sm text-gray-600">Lists all sources used to avoid plagiarism and give credit.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives vs Questions (Side by Side) -->
+        <section class="reveal bg-classic-charcoal text-white p-8 md:p-16 rounded-3xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            
+            <div class="relative z-10 grid md:grid-cols-2 gap-12">
+                <!-- Objectives -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-classic-gold rounded-full flex items-center justify-center text-white text-xl"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="font-serif text-2xl">Research Objectives</h3>
+                    </div>
+                    <p class="text-lg font-bold text-classic-gold mb-2">What you want to do.</p>
+                    <p class="text-sm opacity-80 leading-relaxed mb-4">Describes the achievements you aim for.</p>
+                    <div class="bg-black/20 p-4 rounded-lg text-sm italic">
+                        "To study how digital marketing affects consumer decisions."
+                    </div>
+                </div>
+
+                <!-- Questions -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-classic-gold rounded-full flex items-center justify-center text-white text-xl"><i class="fa-solid fa-question"></i></div>
+                        <h3 class="font-serif text-2xl">Research Questions</h3>
+                    </div>
+                    <p class="text-lg font-bold text-classic-gold mb-2">What you want to find out.</p>
+                    <p class="text-sm opacity-80 leading-relaxed mb-4">These guide your investigation.</p>
+                    <div class="bg-black/20 p-4 rounded-lg text-sm italic">
+                        "How does digital marketing influence consumer decision-making?"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The 4 Cs of Abstract -->
+        <section class="reveal">
+             <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">The 4 Cs of Abstract Writing</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-classic-cream p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300 border-b-4 border-classic-green">
+                    <div class="text-3xl text-classic-green mb-3"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 class="font-bold text-classic-charcoal text-lg">Complete</h3>
+                    <p class="text-sm text-gray-500">Covers all important parts.</p>
+                </div>
+                <div class="bg-classic-cream p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300 border-b-4 border-classic-green">
+                    <div class="text-3xl text-classic-green mb-3"><i class="fa-solid fa-scissors"></i></div>
+                    <h3 class="font-bold text-classic-charcoal text-lg">Concise</h3>
+                    <p class="text-sm text-gray-500">No unnecessary words.</p>
+                </div>
+                <div class="bg-classic-cream p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300 border-b-4 border-classic-green">
+                    <div class="text-3xl text-classic-green mb-3"><i class="fa-solid fa-glasses"></i></div>
+                    <h3 class="font-bold text-classic-charcoal text-lg">Clear</h3>
+                    <p class="text-sm text-gray-500">Easy to read and understand.</p>
+                </div>
+                <div class="bg-classic-cream p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300 border-b-4 border-classic-green">
+                    <div class="text-3xl text-classic-green mb-3"><i class="fa-solid fa-link"></i></div>
+                    <h3 class="font-bold text-classic-charcoal text-lg">Cohesive</h3>
+                    <p class="text-sm text-gray-500">Connects smoothly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Title Writing Tip -->
+        <section class="reveal bg-white p-8 rounded-xl border border-classic-lavender shadow-lg flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <h3 class="font-serif text-2xl text-classic-green mb-2">Crafting the Perfect Title</h3>
+                <p class="text-classic-charcoal/80">A good title should clearly show the topic and include important keywords.</p>
+            </div>
+            <div class="flex-1 w-full bg-green-50 border border-green-200 p-4 rounded-lg flex items-start gap-3">
+                <i class="fa-solid fa-check text-green-600 mt-1"></i>
+                <div>
+                    <span class="text-xs font-bold text-green-800 uppercase tracking-wide">Golden Standard</span>
+                    <p class="font-serif italic text-green-900">“A Study on Customer Satisfaction in Online Food Delivery Services”</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+<section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-quote-right absolute bottom-4 right-6 text-6xl text-classic-lavender -z-0 opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed relative z-10 italic">
+Learning about research skills helped me understand how important it is to organize information clearly and follow a proper structure. I learned that a research paper is made up of many parts, such as the title, introduction, literature review, methods, results, and conclusion. Each section has a purpose and helps the reader understand the study step by step. Understanding how to write research objectives and questions also made me realise how important it is to be clear about what I want to study and what I want to find out. This lesson showed me that good research requires careful planning, clear writing, and proper referencing. Overall, learning research skills made me feel more confident about doing academic work and presenting my ideas in a professional way.                </p>
+            </div>
+        </section>
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy;SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

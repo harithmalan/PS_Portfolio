@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Art of Dining Etiquette</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #E6E6FA;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #A4863D;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a6e2f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #E6E6FA;
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame {
+            position: relative;
+        }
+
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        /* Utensil Visualizer Styles */
+        .plate-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #F9F9F6;
+            border: 2px solid #e5e5e5;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .utensil {
+            position: absolute;
+            background-color: #999;
+            border-radius: 2px;
+        }
+
+        .utensil-silver {
+            background: linear-gradient(to bottom right, #d1d5db, #9ca3af);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div
+            class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3">
+        </div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Dining Etiquette</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                Dining is not merely about eating; it is a reflection of character, respect, and cultural awareness.
+                <span class="block mt-2 italic text-classic-gold">Elevate your presence at the table.</span>
+            </p>
+            <div class="mt-12">
+                <a href="#guide"
+                    class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Explore the Guide
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Intro Quote -->
+        <section
+            class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-quote-left text-4xl text-classic-gold/20 mb-4"></i>
+            <p class="font-serif text-2xl md:text-3xl text-classic-charcoal italic leading-relaxed">
+                "In today’s world, dining etiquette is a lost art, yet it remains a vital reflection of a person’s
+                character and professionalism."
+            </p>
+        </section>
+
+        <!-- Table Setting (Visual) -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Table Setting</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Visual Graphic -->
+                <div
+                    class="relative bg-white rounded-2xl p-8 shadow-lg border border-classic-lavender gold-frame aspect-square md:aspect-auto md:h-96 flex items-center justify-center">
+                    <div class="relative w-64 h-64">
+                        <!-- Charger Plate -->
+                        <div
+                            class="absolute inset-0 border-4 border-classic-gold/30 rounded-full flex items-center justify-center bg-classic-cream">
+                            <span class="text-xs text-classic-gold font-bold uppercase tracking-widest">Charger</span>
+                        </div>
+                        <!-- Utensils -->
+                        <div class="absolute -left-12 top-1/2 -translate-y-1/2 flex gap-2">
+                            <div class="w-2 h-32 bg-gray-300 rounded-full shadow-sm"></div>
+                            <div class="w-2 h-24 bg-gray-300 rounded-full shadow-sm mt-8"></div>
+                        </div>
+                        <div class="absolute -right-12 top-1/2 -translate-y-1/2 flex gap-2">
+                            <div class="w-2 h-32 bg-gray-300 rounded-full shadow-sm"></div>
+                            <div class="w-2 h-24 bg-gray-300 rounded-full shadow-sm mt-8"></div>
+                        </div>
+                        <!-- Glasses -->
+                        <div class="absolute -top-10 -right-10 flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full border-2 border-blue-200 bg-blue-50 mb-1"></div>
+                            <div class="w-6 h-6 rounded-full border-2 border-red-200 bg-red-50"></div>
+                        </div>
+                        <div
+                            class="absolute -top-16 left-1/2 -translate-x-1/2 bg-white border border-gray-200 shadow px-3 py-1 text-xs font-serif">
+                            Place Card</div>
+                    </div>
+                </div>
+
+                <!-- Setting List -->
+                <div class="space-y-6">
+                    <p class="text-classic-charcoal/80 mb-6">The Golden Rule: <strong class="text-classic-gold">Start
+                            from the outside and work your way in.</strong></p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check text-classic-gold"></i><span><strong>Place Card:</strong> Marks
+                                your assigned seat.</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check text-classic-gold"></i><span><strong>Water Glass:</strong>
+                                Largest glass, usually above the knife.</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check text-classic-gold"></i><span><strong>Red Wine Glass:</strong>
+                                Bigger bowl to let wine 'breathe'.</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check text-classic-gold"></i><span><strong>White Wine Glass:</strong>
+                                Smaller bowl to keep wine cool.</span></li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check text-classic-gold"></i><span><strong>Charger:</strong>
+                                Decorative base plate. Food is not served on it.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- UTENSIL RESTING POSITIONS (SILENT SIGNALS) -->
+        <section class="reveal bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-classic-lavender">
+            <div class="text-center mb-10">
+                <h2 class="font-serif text-3xl text-classic-green mb-2">Silent Signals</h2>
+                <p class="text-classic-charcoal/60 italic">Speak to your server without saying a word.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Continental Pause -->
+                <div class="text-center group">
+                    <div class="plate-circle mb-4 flex items-center justify-center relative">
+                        <!-- Knife: Right side, angled in -->
+                        <div class="utensil utensil-silver w-1 h-16 absolute right-6 top-4 transform -rotate-45"></div>
+                        <!-- Fork: Left side, angled in -->
+                        <div class="utensil utensil-silver w-1 h-16 absolute left-6 top-4 transform rotate-45"></div>
+                    </div>
+                    <h3 class="font-bold text-classic-gold mb-1">Continental Style</h3>
+                    <p class="text-xs uppercase tracking-wide text-classic-green font-bold mb-2">Not Finished</p>
+                    <p class="text-sm text-gray-600">
+                        Fork and knife rest on the plate in an inverted V shape (handles
+                        apart).
+
+                        Knife blade faces down toward the plate.
+
+                        Fork tines face down.
+
+                        This tells the server: “I’m still eating.”</p>
+                </div>
+
+                <!-- American Pause -->
+                <div class="text-center group">
+                    <div class="plate-circle mb-4 flex items-center justify-center relative">
+                        <!-- Knife: Right edge, angled slightly -->
+                        <div class="utensil utensil-silver w-1 h-16 absolute right-4 top-4 transform -rotate-12"></div>
+                        <!-- Fork: Left edge, angled slightly -->
+                        <div class="utensil utensil-silver w-1 h-16 absolute left-4 top-4 transform rotate-12"></div>
+                    </div>
+                    <h3 class="font-bold text-classic-gold mb-1">American Style</h3>
+                    <p class="text-xs uppercase tracking-wide text-classic-green font-bold mb-2">Not Finished</p>
+                    <p class="text-sm text-gray-600">Fork and knife rest slightly like an open V, both handles on the
+                        same side of the plate.
+
+                        Knife blade faces toward you.
+
+                        Fork tines face up.
+
+                        This also means: “I’m not done yet.”.</p>
+                </div>
+
+                <!-- Finished -->
+                <div class="text-center group">
+                    <div class="plate-circle mb-4 flex items-center justify-center relative">
+                        <!-- Both parallel at 4:20 position -->
+                        <div class="utensil utensil-silver w-1 h-16 absolute left-10 top-4 transform rotate-[-35deg]">
+                        </div>
+                        <div class="utensil utensil-silver w-1 h-16 absolute left-12 top-4 transform rotate-[-35deg]">
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-classic-gold mb-1">Finished Eating</h3>
+                    <p class="text-xs uppercase tracking-wide text-classic-green font-bold mb-2">Ready to Clear</p>
+                    <p class="text-sm text-gray-600">Place fork and knife parallel to each other at the 4:25 position on
+                        a clock.
+
+                        Knife blade faces inward, fork tines face upward.
+
+                        This signals: “I’m done.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIFIC PROTOCOLS GRID -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Essential Protocols</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Napkin Rules -->
+                <div
+                    class="bg-white p-8 rounded-lg hover-card shadow-sm border-l-4 border-classic-gold relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-6xl text-classic-gold"><i
+                            class="fa-solid fa-toilet-paper"></i></div>
+                    <!-- Using toilet-paper as napkin fallback or scroll -->
+                    <h3 class="font-serif text-2xl text-classic-green mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-napster text-classic-gold text-xl"></i> The Napkin
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Place on lap
+                            immediately upon sitting.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Never crumple
+                            it or use it as a bib.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> <strong>Leaving
+                                table?</strong> On chair (formal) or left of plate (informal).</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span>
+                            <strong>Returning?</strong> Never sit on your napkin.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Breaking Bread -->
+                <div
+                    class="bg-white p-8 rounded-lg hover-card shadow-sm border-l-4 border-classic-gold relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-6xl text-classic-gold"><i
+                            class="fa-solid fa-bread-slice"></i></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bread-slice text-classic-gold text-xl"></i> Breaking Bread
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Tear off small
+                            bite-sized pieces with fingers.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Transfer butter
+                            to your plate <em>before</em> buttering bread.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Never double
+                            dip into the shared butter dish.</li>
+                    </ul>
+                </div>
+
+                <!-- Salt & Pepper -->
+                <div
+                    class="bg-white p-8 rounded-lg hover-card shadow-sm border-l-4 border-classic-gold relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-6xl text-classic-gold"><i
+                            class="fa-solid fa-shaker"></i></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bottle-droplet text-classic-gold text-xl"></i> Salt & Pepper
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> They are a
+                            couple; always pass them together.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Hold them near
+                            the base, not the top.</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Set them on the
+                            table near the person—don't hand directly.</li>
+                    </ul>
+                </div>
+
+                <!-- Soup Etiquette -->
+                <div
+                    class="bg-white p-8 rounded-lg hover-card shadow-sm border-l-4 border-classic-gold relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 text-6xl text-classic-gold"><i
+                            class="fa-solid fa-spoon"></i></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-spoon text-classic-gold text-xl"></i> Soup Etiquette
+                    </h3>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Spoon soup
+                            <strong>away</strong> from you to avoid splashes.
+                        </li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Don't drink
+                            from the bowl (unless specifically designed for it).</li>
+                        <li class="flex items-start gap-2"><span class="text-classic-gold mt-1">▪</span> Rest spoon on
+                            the saucer when finished.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- General Rules Summary -->
+        <section class="reveal">
+            <div class="text-center mb-8">
+                <h3 class="font-serif text-2xl text-classic-green">General Conduct</h3>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span
+                    class="px-4 py-2 bg-white border border-classic-lavender rounded-full text-sm text-classic-charcoal">Push
+                    chair in when leaving</span>
+                <span
+                    class="px-4 py-2 bg-white border border-classic-lavender rounded-full text-sm text-classic-charcoal">Keep
+                    devices off table</span>
+                <span
+                    class="px-4 py-2 bg-white border border-classic-lavender rounded-full text-sm text-classic-charcoal">Make
+                    eye contact</span>
+                <span
+                    class="px-4 py-2 bg-white border border-classic-lavender rounded-full text-sm text-classic-charcoal">Chew
+                    with mouth closed</span>
+            </div>
+        </section>
+
+        <!-- Why it Matters -->
+        <section class="reveal bg-classic-green text-white rounded-3xl p-10 md:p-16 relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2">
+            </div>
+            <h2 class="font-serif text-3xl md:text-4xl text-center mb-12 relative z-10">Why Manners Matter</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10 text-center">
+                <div class="group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-classic-gold rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Respect</h3>
+                </div>
+                <div class="group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-classic-gold rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Awareness</h3>
+                </div>
+                <div class="group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-classic-gold rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Impression</h3>
+                </div>
+                <div class="group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-classic-gold rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Grace</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold">
+                <p class="text-classic-charcoal/90 leading-relaxed italic">
+                    "Through this journey, I've learned that dining etiquette extends far beyond how we hold a fork. It
+                    is about discipline, self-respect, and the art of making others feel comfortable. I now possess the
+                    confidence to dine in any setting."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy; SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+
+</html>

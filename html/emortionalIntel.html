@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotional Intelligence</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'classic-lavender': '#E6E6FA',
+                        'classic-charcoal': '#333333',
+                        'classic-gold': '#A4863D',
+                        'classic-green': '#0E300E',
+                        'classic-cream': '#F9F9F6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #E6E6FA; }
+        ::-webkit-scrollbar-thumb { background: #A4863D; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8a6e2f; }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: #E6E6FA; color: #333333; overflow-x: hidden; }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Card Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(14, 48, 14, 0.15);
+        }
+
+        /* Gold Frame Utility */
+        .gold-frame { position: relative; }
+        .gold-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid #A4863D;
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-classic-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-5 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-classic-green opacity-5 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative z-10 max-w-3xl animate-fade-in-up">
+            <p class="text-classic-gold uppercase tracking-[0.3em] text-sm mb-4 font-bold animate-float">PROFESSIONAL SKILLS</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-classic-green mb-6 leading-tight">Emotional Intelligence</h1>
+            <div class="h-1 w-24 bg-classic-gold mx-auto mb-8"></div>
+            <p class="text-lg md:text-xl leading-relaxed text-classic-charcoal/80 max-w-2xl mx-auto">
+                The ability to understand, manage, and use emotions effectively to guide thinking and behavior.
+            </p>
+            <div class="mt-12">
+                <a href="#guide" class="group inline-flex items-center gap-2 px-8 py-3 border-2 border-classic-green text-classic-green hover:bg-classic-green hover:text-white transition-colors duration-300 rounded-full">
+                    Explore the Mind
+                    <i class="fa-solid fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="guide" class="max-w-6xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Intro Quote -->
+        <section class="reveal text-center max-w-4xl mx-auto bg-white p-10 md:p-16 shadow-sm rounded-xl border-t-4 border-classic-gold">
+            <i class="fa-solid fa-quote-left text-4xl text-classic-gold/20 mb-4"></i>
+            <p class="font-serif text-2xl md:text-3xl text-classic-charcoal italic leading-relaxed mb-6">
+                “I don't want to be at the mercy of my emotions. I want to use them, to enjoy them, and to dominate them.”
+            </p>
+            <p class="text-classic-gold font-bold uppercase tracking-widest text-sm">— Oscar Wilde, <span class="text-classic-charcoal/60 normal-case italic">The Picture of Dorian Gray</span></p>
+        </section>
+
+        <!-- Definition & Nature Section -->
+        <section class="reveal">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green">Understanding Emotions</h2>
+                <div class="h-px flex-1 bg-classic-charcoal/10"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Definition -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-card border-l-4 border-classic-gold flex flex-col justify-center">
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">What is EI?</h3>
+                    <p class="text-classic-charcoal/80 leading-relaxed">
+                        Emotional Intelligence (EI) is the profound ability to perceive, control, and evaluate emotions. It bridges the gap between feeling and thinking, allowing us to navigate social complexities with grace.
+                    </p>
+                </div>
+
+                <!-- Nature of Emotions -->
+                <div class="bg-classic-cream p-8 rounded-xl border border-classic-lavender">
+                    <h3 class="font-serif text-2xl text-classic-green mb-4">What are Emotions?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-classic-green/10 flex items-center justify-center shrink-0 text-classic-green">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-classic-charcoal">Internal Experience</span>
+                                <p class="text-sm text-gray-600">A complex psychological state that involves three distinct components: a subjective experience, a physiological response, and a behavioral or expressive response.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-classic-green/10 flex items-center justify-center shrink-0 text-classic-green">
+                                <i class="fa-solid fa-person-walking-arrow-right"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-classic-charcoal">Catalyst for Action</span>
+                                <p class="text-sm text-gray-600">Emotions are not just feelings; they are drivers that lead directly to behaviors and actions.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goleman's Competencies (Centerpiece) -->
+        <section class="reveal">
+             <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-classic-green mb-2">Goleman’s Competencies</h2>
+                <p class="text-classic-gold uppercase tracking-widest text-sm">The 5 Pillars of Emotional Intelligence</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- 1. Self Awareness -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-classic-green hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-3xl text-classic-gold mb-4 group-hover:-translate-y-2 transition-transform duration-300"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h3 class="font-bold text-classic-charcoal mb-2 text-sm uppercase">Self-awareness</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Knowing your feelings and understanding their impact on others.</p>
+                </div>
+
+                <!-- 2. Self Regulation -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-classic-green hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-3xl text-classic-gold mb-4 group-hover:-translate-y-2 transition-transform duration-300"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3 class="font-bold text-classic-charcoal mb-2 text-sm uppercase">Self-regulation</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Controlling impulses and thinking deliberately before acting.</p>
+                </div>
+
+                <!-- 3. Motivation -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-classic-green hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-3xl text-classic-gold mb-4 group-hover:-translate-y-2 transition-transform duration-300"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h3 class="font-bold text-classic-charcoal mb-2 text-sm uppercase">Motivation</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Working with energy, passion, and persistence toward goals.</p>
+                </div>
+
+                <!-- 4. Empathy -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-classic-green hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-3xl text-classic-gold mb-4 group-hover:-translate-y-2 transition-transform duration-300"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3 class="font-bold text-classic-charcoal mb-2 text-sm uppercase">Empathy</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Understanding other people’s feelings and perspectives.</p>
+                </div>
+
+                <!-- 5. Social Skills -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-classic-green hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-3xl text-classic-gold mb-4 group-hover:-translate-y-2 transition-transform duration-300"><i class="fa-solid fa-users-rays"></i></div>
+                    <h3 class="font-bold text-classic-charcoal mb-2 text-sm uppercase">Social Skills</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Managing relationships, teamwork, and conflict.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development & Leakage Grid -->
+        <section class="reveal">
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Skills to Develop -->
+                <div class="bg-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-classic-gold/5 rounded-bl-full"></div>
+                    <h3 class="font-serif text-2xl text-classic-green mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-dumbbell text-classic-gold"></i> Skills to Develop
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-classic-charcoal/80">
+                            <i class="fa-regular fa-circle-check text-classic-gold"></i> Perceive emotions in oneself and others.
+                        </li>
+                        <li class="flex items-center gap-3 text-classic-charcoal/80">
+                            <i class="fa-regular fa-circle-check text-classic-gold"></i> Understanding emotional meanings.
+                        </li>
+                        <li class="flex items-center gap-3 text-classic-charcoal/80">
+                            <i class="fa-regular fa-circle-check text-classic-gold"></i> Use emotions to facilitate thinking.
+                        </li>
+                        <li class="flex items-center gap-3 text-classic-charcoal/80">
+                            <i class="fa-regular fa-circle-check text-classic-gold"></i> Actively managing emotions.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Emotional Leakage -->
+                <div class="bg-classic-charcoal text-classic-lavender p-8 rounded-xl shadow-lg relative">
+                    <h3 class="font-serif text-2xl text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-mask text-classic-gold"></i> Emotional Leakage
+                    </h3>
+                    <p class="text-sm opacity-60 mb-6">Subconscious signals that reveal true feelings:</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 p-3 rounded hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-microphone-lines text-classic-gold mr-2"></i> Voice Tone
+                        </div>
+                        <div class="bg-white/10 p-3 rounded hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-lungs text-classic-gold mr-2"></i> Breathing
+                        </div>
+                        <div class="bg-white/10 p-3 rounded hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-hand-dots text-classic-gold mr-2"></i> Skin (Flushing)
+                        </div>
+                        <div class="bg-white/10 p-3 rounded hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-battery-half text-classic-gold mr-2"></i> Energy Level
+                        </div>
+                        <div class="col-span-2 bg-white/10 p-3 rounded hover:bg-white/20 transition-colors">
+                            <i class="fa-solid fa-face-flushed text-classic-gold mr-2"></i> Micro-expressions
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Social Skills Section -->
+        <section class="reveal bg-classic-green text-white rounded-3xl p-10 md:p-16 relative overflow-hidden text-center">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-classic-gold opacity-10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full translate-x-1/2 translate-y-1/2"></div>
+            
+            <h2 class="font-serif text-3xl md:text-4xl mb-12 relative z-10">Useful Social Skills</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10 text-left">
+                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/10 hover:border-classic-gold transition-colors">
+                    <h3 class="font-bold text-classic-gold mb-2">Influence</h3>
+                    <p class="text-sm opacity-80">The art of persuasion and guiding others effectively.</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/10 hover:border-classic-gold transition-colors">
+                    <h3 class="font-bold text-classic-gold mb-2">Communication</h3>
+                    <p class="text-sm opacity-80">Clarity in expression and active listening.</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/10 hover:border-classic-gold transition-colors">
+                    <h3 class="font-bold text-classic-gold mb-2">Resolution</h3>
+                    <p class="text-sm opacity-80">Managing disagreements and finding common ground.</p>
+                </div>
+                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/10 hover:border-classic-gold transition-colors">
+                    <h3 class="font-bold text-classic-gold mb-2">Teamwork</h3>
+                    <p class="text-sm opacity-80">Building relationships and collaborative synergy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="reveal max-w-3xl mx-auto text-center">
+            <h2 class="font-serif text-3xl text-classic-green mb-6">Personal Reflection</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-classic-gold relative">
+                <i class="fa-solid fa-pen-fancy absolute top-4 right-6 text-2xl text-classic-gold opacity-50"></i>
+                <p class="text-classic-charcoal/90 leading-relaxed italic text-left md:text-center">
+                    "This lesson reminded me that emotions are not weaknesses but guides; if we learn to read them right, they can make us more understanding, resilient, and human. Developing emotional intelligence is an ongoing journey, and I now aim to strengthen it. <span class="block mt-4 font-normal text-classic-green not-italic bg-classic-lavender/30 p-2 rounded">Key Advice: Start writing a journal. Writing journals helps to develop and strengthen Emotional Intelligence.</span>"
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-classic-charcoal text-classic-lavender text-center py-8 mt-12">
+        <p class="font-serif italic opacity-70">&copy;SA24610077 PS</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
